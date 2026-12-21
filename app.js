@@ -393,3 +393,13 @@ function afficherConsommation() {
 
 afficherReleves();
 afficherFactures();
+
+// ============ INSTALLATION SUR LE TÉLÉPHONE ============
+// On enregistre le « service worker » (le fichier sw.js). C'est lui qui permet
+// à l'application de s'ouvrir même sans internet.
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function (erreur) {
+    console.log("Le service worker n'a pas pu démarrer :", erreur);
+  });
+}
